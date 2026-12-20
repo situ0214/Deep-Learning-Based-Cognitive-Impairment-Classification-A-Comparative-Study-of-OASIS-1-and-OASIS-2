@@ -37,7 +37,7 @@ This study uses two publicly available structural MRI datasets from the Open Acc
 Both datasets were processed using a consistent preprocessing pipeline to obtain two-dimensional sagittal MRI slices. The resulting datasets contain 10 selected slices per participant, providing 2,350 images from OASIS-1 and 1,500 images from OASIS-2. These processed images form the basis of the subsequent training and evaluation experiments.
 </p>
 <p align="center">
-  <img src="Figures/Screenshot 2026-12-20 012451.png" width="100%">
+  <img src="https://github.com/situ0214/Deep-Learning-Based-Cognitive-Impairment-Classification-A-Comparative-Study-of-OASIS-1-and-OASIS-2/blob/main/dataset%20processed_page-0001.jpg" width="100%">
 </p>
 
 <h2>Experimental Design and Model Configuration</h2>
