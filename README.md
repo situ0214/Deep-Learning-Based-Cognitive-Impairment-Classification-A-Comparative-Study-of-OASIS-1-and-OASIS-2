@@ -1,29 +1,24 @@
 # Cross-Dataset Generalization of CNNs for MRI-Based Cognitive Impairment Classification: A Reciprocal OASIS-1 and OASIS-2 Study
 A reciprocal cross-dataset deep learning study investigating the generalization of CNN-based cognitive impairment classification using structural MRI from the OASIS-1 and OASIS-2 datasets. The project evaluates model performance across cohorts through participant-level validation.
-<h2>Introduction</h2>
+
 <p align="center">
   <img src="Figures/Workflow.png" width="100%">
 </p>
+<h2>Introduction</h2>
 
 <p align="justify">
-This project investigates the cross-dataset generalization of Convolutional Neural Networks (CNNs) for cognitive impairment classification using structural brain MRI. The study uses two publicly available neuroimaging datasets, OASIS-1 and OASIS-2, to examine how effectively a model trained on one dataset performs when evaluated on another.
+Cognitive decline refers to a gradual reduction in cognitive abilities such as memory, thinking, and reasoning. It can affect an individual's ability to perform everyday activities and is commonly assessed using clinical measures such as the Clinical Dementia Rating (CDR). In this project, CDR scores are used to distinguish cognitively normal participants (CDR = 0) from participants showing cognitive impairment (CDR ≥ 0.5).
 </p>
 
 <p align="justify">
-The primary objective is to assess whether a CNN can learn meaningful MRI patterns associated with cognitive impairment and retain its classification performance across different datasets. To investigate this, two reciprocal experiments are conducted: training on OASIS-1 and evaluating on OASIS-2, followed by training on OASIS-2 and evaluating on OASIS-1.
+This project investigates the cross-dataset generalization of Convolutional Neural Networks (CNNs) for MRI-based cognitive impairment classification using structural brain MRI from the OASIS-1 and OASIS-2 datasets. Two reciprocal experiments are conducted, where a model trained on one dataset is evaluated on the other. This approach examines how well the learned patterns transfer across different datasets and assesses the reliability of CNN-based classification beyond the training cohort.
 </p>
 
 <p align="justify">
-Participants are classified into two categories using their Clinical Dementia Rating (CDR): cognitively normal (CDR = 0) and CDR-positive cognitive impairment (CDR ≥ 0.5). MRI volumes are processed into selected two-dimensional sagittal slices, which are used as inputs to a CNN-based classification model.
+The study focuses on participant-level classification using selected MRI slices, with predictions aggregated across multiple slices to obtain a single classification for each participant. The objective is to evaluate model performance across datasets and understand the challenges associated with generalization in neuroimaging-based cognitive impairment classification.
 </p>
 
-<p align="justify">
-Rather than focusing only on performance within a single dataset, this study places particular emphasis on cross-dataset evaluation. It aims to examine the challenges of applying deep learning models across different neuroimaging cohorts and understand their ability to generalize beyond the data used for training.
-</p>
 
-<p align="justify">
-The project is an exploratory study of MRI-based cognitive impairment classification and cross-dataset model generalization, rather than a clinical diagnostic system for Alzheimer's disease.
-</p>
 <h2>Neuroimaging Data Sources</h2>
 
 <p align="justify">
@@ -177,21 +172,32 @@ The following table presents the participant-level performance of the two recipr
 <p align="justify">
 <strong>Note:</strong> N denotes the number of participants evaluated. All metrics are calculated at the participant level by averaging the predicted probabilities across 10 MRI slices per participant. A classification threshold of 0.5 is used.
 </p>
+<h2>Conclusion</h2>
 
-## Conclusion
+<p align="justify">
+This project successfully developed and evaluated a CNN-based approach for MRI-based cognitive impairment classification using the OASIS-1 and OASIS-2 datasets. Two reciprocal experiments were performed to examine how well models trained on one dataset could classify participants from the other dataset. The use of multiple MRI slices and participant-level probability aggregation provided a consistent approach to generating individual predictions.
+</p>
 
-- The study investigated the cross-dataset generalization of CNN-based cognitive impairment classification using structural MRI from OASIS-1 and OASIS-2.
+<p align="justify">
+The OASIS-1 to OASIS-2 experiment achieved an external accuracy of 69.33% and an ROC-AUC of 0.7350, while the reverse experiment achieved an accuracy of 64.68% and an ROC-AUC of 0.6667. These results show that the CNN models were able to identify patterns associated with CDR-defined cognitive impairment across both datasets, although their performance varied depending on the direction of evaluation.
+</p>
 
-- Two reciprocal experiments were conducted to evaluate model performance across different neuroimaging datasets.
+<p align="justify">
+Overall, the project demonstrates the implementation of a complete deep learning pipeline, from MRI preprocessing and model training to participant-level prediction and cross-dataset evaluation. It also highlights the importance of evaluating models on independent datasets rather than relying only on internal validation results.
+</p>
 
-- The OASIS-1 → OASIS-2 experiment achieved **69.33% accuracy** and an **ROC-AUC of 0.7350**, while the reverse experiment achieved **64.68% accuracy** and an **ROC-AUC of 0.6667**.
+<h2>Limitations</h2>
 
-- The results demonstrate that CNN models can identify patterns associated with CDR-based cognitive impairment categories across different datasets, although performance varies with the direction of evaluation.
+<ul>
+<li><p align="justify">The models were trained and evaluated on a relatively limited number of participants from two datasets.</p></li>
 
-- The experiments highlight the challenges of cross-dataset generalization, where differences in MRI data and participant characteristics can influence classification performance.
+<li><p align="justify">Only selected MRI slices were used instead of complete three-dimensional brain volumes.</p></li>
 
-- The relatively low recall values indicate that further improvements are needed, particularly in identifying CDR-positive participants.
+<li><p align="justify">Differences in image resolution, voxel spacing, and acquisition characteristics between OASIS-1 and OASIS-2 may have influenced cross-dataset performance.</p></li>
 
-- Overall, the study provides a foundation for exploring the generalization of deep learning models in neuroimaging and emphasizes the importance of cross-dataset evaluation.
+<li><p align="justify">The models showed limited recall in some experiments, indicating that a proportion of participants with CDR-defined cognitive impairment were incorrectly classified.</p></li>
 
-- The developed models are intended for research purposes and are not designed for clinical diagnosis of Alzheimer's disease.
+<li><p align="justify">The classification is based on CDR categories and does not establish an Alzheimer's disease diagnosis.</p></li>
+
+<li><p align="justify">Further evaluation on larger and more diverse datasets is required to assess the consistency and reliability of the models.</p></li>
+</ul>
