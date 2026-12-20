@@ -7,7 +7,7 @@ A reciprocal cross-dataset deep learning study investigating the generalization 
 <h2>Introduction</h2>
 
 <p align="justify">
-Cognitive decline refers to a gradual reduction in cognitive abilities such as memory, thinking, and reasoning. It can affect an individual's ability to perform everyday activities and is commonly assessed using clinical measures such as the Clinical Dementia Rating (CDR). In this project, CDR scores are used to distinguish cognitively normal participants (CDR = 0) from participants showing cognitive impairment (CDR ≥ 0.5).
+<B>Cognitive decline </B>refers to a gradual reduction in cognitive abilities such as memory, thinking, and reasoning. It can affect an individual's ability to perform everyday activities and is commonly assessed using clinical measures such as the <B>Clinical Dementia Rating (CDR)</B>. In this project, CDR scores are used to distinguish cognitively normal participants (CDR = 0) from participants showing cognitive impairment (CDR ≥ 0.5).
 </p>
 
 <p align="justify">
@@ -22,7 +22,7 @@ The study focuses on participant-level classification using selected MRI slices,
 <h2>Neuroimaging Data Sources</h2>
 
 <p align="justify">
-This study uses two publicly available structural MRI datasets from the Open Access Series of Imaging Studies (OASIS): OASIS-1 and OASIS-2. Both datasets provide brain MRI scans along with associated demographic and clinical information, making them suitable for investigating MRI-based cognitive impairment classification.
+This study uses two publicly available structural MRI datasets from the Open Access Series of Imaging Studies (OASIS): <a href="https://sites.wustl.edu/oasisbrains/home/oasis-1/" target="_blank"><B>OASIS-1</B></a> and <a href="https://sites.wustl.edu/oasisbrains/home/oasis-2/" target="_blank"> <B>OASIS-2</B></a> . Both datasets provide brain MRI scans along with associated demographic and clinical information, making them suitable for investigating MRI-based cognitive impairment classification.
 </p>
 
 <p align="justify">
@@ -95,6 +95,9 @@ Both models are trained using the same configuration to maintain consistency acr
 
 <p align="justify">
 Since each participant is represented by 10 MRI slices, predictions are aggregated at the participant level rather than treating individual slices as independent observations. The model generates a class probability for each slice, and the probabilities of all 10 slices are averaged to obtain a single participant-level prediction. A classification threshold of 0.5 is then applied to determine the predicted class.
+</p>
+<p align="center">
+  <img src="Figures/01_learning_curves.png" width="100%">
 </p>
 
 <p align="justify">
